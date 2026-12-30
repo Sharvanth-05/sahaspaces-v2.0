@@ -17,7 +17,7 @@ export default function ServicesComponent() {
       {/* Subtle ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 right-0 h-80 w-80 rounded-full bg-amber-500/[0.04] blur-3xl"
+        className="pointer-events-none absolute top-1/3 right-0 h-80 w-80 rounded-full bg-amber-500/4 blur-3xl"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10">
@@ -55,7 +55,7 @@ export default function ServicesComponent() {
             </p>
             <Link
               href="/services"
-              className="group inline-flex w-fit items-center gap-2.5 rounded-lg border border-white/15 bg-white py-1.5 pr-1.5 pl-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-950 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+              className="group inline-flex w-fit items-center gap-2.5 rounded-lg border border-white/15 bg-white py-1.5 pr-1.5 pl-4 text-[11px] font-semibold uppercase tracking-widest text-neutral-950 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>All Services</span>
               <span className="flex size-7 items-center justify-center rounded-md bg-neutral-950 text-white transition-transform duration-200 group-hover:translate-x-0.5">

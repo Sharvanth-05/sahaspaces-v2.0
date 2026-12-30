@@ -111,7 +111,7 @@ export default function AboutComponent() {
             transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 sm:aspect-[3/4] lg:aspect-auto lg:h-full lg:min-h-115">
+            <div className="group relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 sm:aspect-3/4 lg:aspect-auto lg:h-full lg:min-h-115">
               <Image
                 src="/images/pp.jpeg"
                 alt="Founder Seshu Punna"
@@ -200,7 +200,7 @@ export default function AboutComponent() {
                     delay: index * 0.09,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="group relative flex min-h-[108px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/3 p-3.5 transition-colors duration-300 hover:border-white/20 hover:bg-white/5 sm:min-h-[132px] sm:p-5"
+                  className="group relative flex min-h-27 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/3 p-3.5 transition-colors duration-300 hover:border-white/20 hover:bg-white/5 sm:min-h-33 sm:p-5"
                 >
                   <div className="relative z-10 flex items-start justify-between">
                     <span className="text-[10px] font-medium tracking-[0.18em] text-white/35">
