@@ -1,62 +1,104 @@
 "use client";
+
 import { motion } from "motion/react";
 import services from "@/data/services";
-import { bbhBoggle, momo } from "../fonts";
-import Image from "next/image";
+import { urbanist } from "../fonts";
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@heroicons/react/24/solid";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
+import ServiceCard from "../services/ServiceCard";
+
+const WHATSAPP_URL = "https://wa.link/zfrbqx";
 
 export default function ServicesComponent() {
   return (
-    <motion.div className="mt-10 w-full gap-5 flex pb-4 flex-col px-4 items-center min-h-dvh text-center">
-      {/*heading*/}
-      <motion.div className="bg-cyan-50 w-dvw md:w-[99%] py-2 mask-[linear-gradient(to_right,transparent,black_35%,black_65%,transparent)]">
-        <motion.h1
-          className={`${bbhBoggle.className}  text-cyan-400 backdrop-blur-lg text-center font-bold text-4xl md:text-6xl`}
-        >
-          Services
-        </motion.h1>
-        <motion.p
-          className={`${momo.className} -mt-1 text-cyan-600 text-sm md:text-xl`}
-        >
-          We Offer
-        </motion.p>
-      </motion.div>
+    <div
+      className={`${urbanist.className} relative w-full overflow-x-clip bg-neutral-950 py-16 text-white sm:py-24 lg:py-28`}
+    >
+      {/* Subtle ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 right-0 h-80 w-80 rounded-full bg-amber-500/[0.04] blur-3xl"
+      />
 
-      {/*cards*/}
-      <motion.div className="grid gap-5 md:gap-10 grid-cols-1 grid-rows-1 md:grid-rows-2 md:grid-cols-3">
-        {services.map((service) => (
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10">
+        {/* Top editorial rule */}
+        <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-3.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white/50 sm:mb-14 sm:text-xs">
+          <span>02 / Services</span>
+          <span>End-to-End Interior Craft</span>
+        </div>
+
+        {/* Heading & Intro Row */}
+        <div className="mb-10 grid grid-cols-1 gap-5 lg:mb-14 lg:grid-cols-12 lg:items-end lg:gap-10">
           <motion.div
-            key={service.id}
-            className="relative max-w-100 flex border border-neutral-300 rounded-[35] overflow-hidden"
+            initial={{ y: 28, opacity: 0.85 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: false, amount: "some" }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
           >
-            <motion.div className="relative p-1">
-              <Image
-                src={service.src}
-                alt={service.title + "Image"}
-                height={1080}
-                width={1920}
-                className="rounded-4xl mask-b-from-25%"
-              />
-              <motion.h1 className="absolute bottom-0 left-1/2 bg-transparent w-full backdrop-blur-sm pt-0.5 -translate-x-1/2 font-bold text-neutral-600 text-2xl">
-                {service.title}
-              </motion.h1>
-            </motion.div>
+            <h2 className="text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+              Services{" "}
+              <span className="text-white/40">we offer</span>
+            </h2>
           </motion.div>
-        ))}
-      </motion.div>
 
-      {/*All Services*/}
-      <motion.div className="mt-2 flex justify-center gap-2 p-2 px-4 rounded-2xl text-neutral-100">
-        <Link
-          href={"/services"}
-          className={` font-bold active:scale-95 hover:scale-110 duration-500 transition-all flex items-center gap-2 text-transparent bg-linear-to-br from-cyan-400 via-cyan-500 to-white bg-clip-text text-2xl md:text-5xl`}
+          <motion.div
+            initial={{ y: 28, opacity: 0.85 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: false, amount: "some" }}
+            transition={{ duration: 1.05, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col gap-4 lg:col-span-5 lg:items-end lg:text-right"
+          >
+            <p className="max-w-md text-xs leading-relaxed text-white/65 sm:text-sm">
+              From bespoke woodwork and ceilings to finishes, glass, and
+              plumbing — every detail executed under one roof.
+            </p>
+            <Link
+              href="/services"
+              className="group inline-flex w-fit items-center gap-2.5 rounded-lg border border-white/15 bg-white py-1.5 pr-1.5 pl-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-950 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>All Services</span>
+              <span className="flex size-7 items-center justify-center rounded-md bg-neutral-950 text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                <ArrowRightIcon className="size-3.5 stroke-[2.2]" />
+              </span>
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* 2-col Mobile / 3-col Desktop Visual Showcase Grid */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-5">
+          {services.map((service, index) => (
+            <ServiceCard
+              key={service.id}
+              service={service}
+              index={index}
+              sizes="(max-width: 768px) 50vw, 33vw"
+            />
+          ))}
+        </div>
+
+        {/* Bottom Subtle Consultation Strip */}
+        <motion.div
+          initial={{ y: 20, opacity: 0.8 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: false, amount: "some" }}
+          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 sm:mt-10 sm:flex-row sm:items-center"
         >
-          <span className="bg-cyan-50 rounded-full px-1 py-3">
-            <ArrowUpRightIcon className="size-5 md:size-7 text-cyan-600" />
-          </span>
-        </Link>
-      </motion.div>
-    </motion.div>
+          <p className="text-xs text-white/50 sm:text-sm">
+            Looking for a custom scope or turnkey execution?
+          </p>
+          <Link
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-amber-300/90 transition-colors hover:text-amber-200"
+          >
+            <span>Request a quote</span>
+            <ArrowUpRightIcon className="size-3.5 stroke-2" />
+          </Link>
+        </motion.div>
+      </div>
+    </div>
   );
 }

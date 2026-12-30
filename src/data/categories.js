@@ -2,12 +2,14 @@ const categories = [
   {
     id: 1,
     title: "Design & Execution",
-    image: "/images/design-execution.jpg",
+    image:
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&auto=format&fit=crop&q=80",
   },
   {
     id: 2,
     title: "Design Consulting",
-    image: "/images/design-consulting.jpg",
+    image:
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&auto=format&fit=crop&q=80",
   },
   {
     id: 3,
@@ -17,12 +19,14 @@ const categories = [
   {
     id: 4,
     title: "Elevation Design",
-    image: "/images/elevation-design.jpg",
+    image:
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop&q=80",
   },
   {
     id: 5,
     title: "Architectural Drawings",
-    image: "/images/architectural-drawings.jpg",
+    image:
+      "https://images.unsplash.com/photo-1503387837-b154d5074bd2?w=900&auto=format&fit=crop&q=80",
   },
   {
     id: 6,

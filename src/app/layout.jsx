@@ -1,6 +1,9 @@
 import { googleSans } from "@/components/fonts";
 import "./globals.css";
 import Header from "@/components/ui/Header";
+import Footer from "@/components/ui/Footer";
+import { Analytics } from "@vercel/analytics/next"
+
 
 export const metadata = {
   title: "Saha Spaces",
@@ -10,9 +13,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${googleSans.className} bg-white md:bg-[url('/images/background.png')] bg-center bg-cover bg-fixed md:bg-cover md:bg-center md:bg-fixed antialiased`}>
+      <body className={`${googleSans.className} bg-neutral-950 text-white antialiased overflow-x-clip`}>
         <Header />
-          {children}
+        <Analytics />
+        {children}
+        <Footer />
       </body>
     </html>
   );

@@ -1,117 +1,153 @@
 "use client";
 
-import { bbhBoggle, momo } from "../fonts";
+import { urbanist } from "../fonts";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { FolderIcon } from "@heroicons/react/24/solid";
-import { IoLogoWhatsapp } from "react-icons/io";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.25,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1.2, ease: "easeOut" },
-  },
-};
-
-const imageReveal = {
-  hidden: { opacity: 0, y: 100, scale: 0.95 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 1.5, ease: "easeOut" },
-  },
-};
-
-const pop = {
-  hidden: { opacity: 0, scale: 0.75 },
-  show: {
-    opacity: 1,
-    scale: 1,
-    transition: { type: "spring", stiffness: 150 },
-  },
-};
+const WHATSAPP_URL = "https://wa.link/zfrbqx";
 
 export default function LandingComponent() {
   return (
-    <motion.div
-      className="hero bg-transparent items-end md:items-start w-full md:min-h-dvh"
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: false, amount: 0.5 }}
+    <section
+      id="home"
+      className={`${urbanist.className} relative flex h-svh min-h-170 w-full flex-col justify-between overflow-hidden bg-neutral-950`}
     >
-      <motion.div className="hero-content justify-between w-full flex-col lg:flex-row">
+      {/* Full-bleed background image locked to stable viewport height (no scroll zoom on mobile) */}
+      <div className="absolute inset-0 z-0 h-full w-full">
+        <Image
+          src="/images/landing-image.png"
+          alt="Saha Spaces interior architectural showcase"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[50%_45%]"
+        />
+      </div>
+
+      {/* Atmospheric vignette & subtle corner darkening for razor-sharp typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.34)_60%,rgba(0,0,0,0.68)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.5)_0%,transparent_26%,transparent_66%,rgba(0,0,0,0.72)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(135deg,rgba(0,0,0,0.36)_0%,transparent_38%,transparent_62%,rgba(0,0,0,0.4)_100%)]"
+      />
+
+      {/* Main Content Container */}
+      <div className="relative z-20 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 pt-24 pb-6 sm:px-8 sm:pt-28 sm:pb-10 lg:px-10 lg:pt-32 lg:pb-12">
+        {/* Top Row: Right-aligned micro tagline */}
         <motion.div
-          variants={imageReveal}
-          className="md:mask-r-from-50% mask-b-from-50% md:min-w-1/2"
+          initial={{ y: 20, opacity: 0.85 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: false, amount: "some" }}
+          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          className="flex w-full justify-end"
         >
-          <Image
-            src="/images/image1.png"
-            alt="Logo Image"
-            height="600"
-            width="600"
-          />
+          <p className="max-w-50 text-right text-[10px] font-medium uppercase leading-[1.55] tracking-[0.16em] text-white/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] sm:max-w-60 sm:text-xs">
+            Design that blends function with aesthetic excellence
+          </p>
         </motion.div>
-        <motion.div className="flex flex-col gap-2 items-center md:justify-center md:min-h-100">
+
+        {/* Center: Staggered Editorial Display Title */}
+        <div className="my-auto flex w-full flex-col justify-center gap-3 py-4 lg:gap-1">
+          {/* Top word — left aligned */}
           <motion.div
-            variants={fadeUp}
-            className="flex font-bold text-5xl md:text-8xl mask-b-from-15%"
+            initial={{ x: -30, opacity: 0.85 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: false, amount: "some" }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-start gap-2.5 lg:gap-4"
           >
-            <motion.h1 className={`text-amber-500/85`}>Saha</motion.h1>
-            <motion.h1
-              className={`text-center flex flex-col font-bold text-neutral-600`}
-            >
-              Spaces
-            </motion.h1>
-          </motion.div>
-          <motion.div
-            variants={fadeUp}
-            className={`${momo.className} text-center -mt-3 text-lg md:text-3xl text-neutral-700`}
-          >
-            <p className="bg-linear-to-br from-neutral-700 via-neutral-400 to-white bg-clip-text text-transparent">
-              Welcomes You
+            <h1 className="text-[clamp(4.4rem,22vw,9.25rem)] font-medium leading-[0.86] tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.55)] select-none">
+              Saha
+            </h1>
+            <p className="max-w-65 text-xs font-normal lg:leading-relaxed text-white/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:max-w-xs sm:text-sm">
+              With a strong eye for detail, we craft timeless interior and
+              architectural spaces that elevate everyday living.
             </p>
           </motion.div>
-          <motion.div
-            variants={pop}
-            className={`${bbhBoggle.className} flex gap-3 md:gap-5 mt-5 md:mt-10`}
-          >
-            <Link
-              className="hover:scale-110 active:scale-95 transition-all flex gap-2 items-center text-lg md:text-2xl text-amber-400"
-              href={"/projects"}
-            >
-              <span className="flex items-center justify-center -rotate-45 rounded-full px-4 py-2 bg-amber-100 shadow-sm">
-                <FolderIcon className="rotate-45 size-5 md:size-6 text-amber-600" />
-              </span>
-              Projects
-            </Link>
 
-            <Link
-              className="hover:scale-110 active:scale-95 transition-all flex gap-2 items-center text-lg md:text-2xl text-green-500"
-              href={"/projects"}
+          {/* Bottom word — offset right */}
+          <motion.div
+            initial={{ x: 30, opacity: 0.85 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: false, amount: "some" }}
+            transition={{
+              duration: 1.15,
+              delay: 0.12,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="flex w-full justify-end pt-1 lg:pt-0 lg:pr-[6%]"
+          >
+            <span
+              aria-hidden="true"
+              className="text-[clamp(4.4rem,22vw,9.25rem)] font-medium leading-[0.86] tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.55)] select-none"
             >
-              <span className="flex items-center justify-center rounded-full -rotate-45 px-4 py-2 bg-green-100 shadow-sm">
-                <IoLogoWhatsapp className="size-5 rotate-45 md:size-6 text-green-600" />
-              </span>
-              Contact Us
-            </Link>
+              Spaces
+            </span>
           </motion.div>
+        </div>
+
+        {/* Bottom Row: Floating Founder Talk Card (inspired by reference) */}
+        <motion.div
+          initial={{ y: 26, opacity: 0.85 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: false, amount: "some" }}
+          transition={{ duration: 1.1, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          className="flex w-full flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:translate-y-0  -translate-y-6"
+        >
+          <div className="flex w-full max-w-65 lg:max-w-77.5 items-center gap-3 rounded-xl border border-white/15 bg-neutral-950/60 p-2.5 shadow-2xl backdrop-blur-md sm:w-auto sm:max-w-none sm:gap-3.5 sm:p-3">
+            <div className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-white/20 sm:size-16">
+              <Image
+                src="/images/pp.jpeg"
+                alt="Founder Seshu Punna"
+                fill
+                sizes="64px"
+                className="object-cover object-top"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5 pr-1">
+              <div className="flex flex-col leading-tight">
+                <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-white/65 sm:text-[10px]">
+                  Founder &amp; Architect
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-white sm:text-sm">
+                  Talk with Seshu P.
+                </span>
+              </div>
+
+              <Link
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex w-fit items-center gap-2 rounded-md bg-white py-1 pr-1 pl-2.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-neutral-950 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>Book a Consultation</span>
+                <span className="flex size-5 items-center justify-center rounded bg-neutral-950 text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                  <ArrowRightIcon className="size-3 stroke-[2.2]" />
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Subtle scroll cue (desktop) */}
+          <Link
+            href="#about"
+            className="hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white sm:inline-flex"
+          >
+            <span>Scroll to explore</span>
+            <span className="h-px w-8 bg-white/50" />
+          </Link>
         </motion.div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </section>
   );
 }

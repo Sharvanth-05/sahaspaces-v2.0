@@ -1,44 +1,35 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
-import { bbhBoggle, googleSans, momo, stackSansHeadline, stackSansText } from "../fonts";
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-} from "@heroicons/react/24/solid";
-import { TbLocationBolt, TbLocation, TbLocationPin, TbLocationX } from "react-icons/tb";
+import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
-
-import { useCallback, useEffect, useState } from "react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import { TbLocation } from "react-icons/tb";
 import projects from "@/data/projects";
-import { Stack_Sans_Headline } from "next/font/google";
+import { urbanist } from "../fonts";
 
 export default function ProjectsComponent() {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    {
-      loop: true,
-      align: "center",
-      skipSnaps: false,
-      dragFree: false,
-    },
-  );
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    align: "center",
+    skipSnaps: false,
+    dragFree: false,
+  });
 
   const [current, setCurrent] = useState(1);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const updateState = useCallback(() => {
     if (!emblaApi) return;
-
     const index = emblaApi.selectedScrollSnap();
-
     setSelectedIndex(index);
     setCurrent((index % projects.length) + 1);
   }, [emblaApi]);
 
   useEffect(() => {
     if (!emblaApi) return;
-
     emblaApi.on("select", updateState);
     emblaApi.on("reInit", updateState);
 
@@ -52,13 +43,8 @@ export default function ProjectsComponent() {
     const total = projects.length;
     let position = index - (selectedIndex % total);
 
-    if (position > total / 2) {
-      position -= total;
-    }
-
-    if (position < -total / 2) {
-      position += total;
-    }
+    if (position > total / 2) position -= total;
+    if (position < -total / 2) position += total;
 
     return position;
   };
@@ -66,24 +52,65 @@ export default function ProjectsComponent() {
   const progress = (current / projects.length) * 100;
 
   return (
-    <motion.div className="mt-10 w-full gap-5 flex pb-4 flex-col px-4 items-center text-center">
-      <motion.div className="bg-amber-50 w-dvw md:w-[99%] py-2 mask-[linear-gradient(to_right,transparent,black_35%,black_65%,transparent)]">
-        <motion.h1
-          className={`${bbhBoggle.className} text-amber-400 font-bold text-4xl md:text-6xl`}
-        >
-          Projects
-        </motion.h1>
+    <div
+      className={`${urbanist.className} relative w-full overflow-x-clip bg-neutral-950 py-16 text-white sm:py-24 lg:py-28`}
+    >
+      {/* Subtle warm ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-96 w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/[0.04] blur-3xl"
+      />
 
-        <motion.p
-          className={`${momo.className} -mt-0.5 text-amber-600 text-sm md:text-xl`}
-        >
-          We Have Done
-        </motion.p>
-      </motion.div>
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10">
+        {/* Top editorial rule */}
+        <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-3.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white/50 sm:mb-14 sm:text-xs">
+          <span>03 / Projects</span>
+          <span>Selected Works</span>
+        </div>
 
+        {/* Heading & CTA Row */}
+        <div className="mb-10 grid grid-cols-1 gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <motion.div
+            initial={{ y: 28, opacity: 0.85 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: false, amount: "some" }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
+            <h2 className="text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+              Projects{" "}
+              <span className="text-white/40">we have done</span>
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ y: 28, opacity: 0.85 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: false, amount: "some" }}
+            transition={{ duration: 1.05, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col gap-4 lg:col-span-5 lg:items-end lg:text-right"
+          >
+            <p className="max-w-md text-xs leading-relaxed text-white/65 sm:text-sm">
+              Residences, hospitality spaces, and commercial interiors brought
+              to life across Hyderabad and Telangana.
+            </p>
+            <Link
+              href="/projects"
+              className="group inline-flex w-fit items-center gap-2.5 rounded-lg border border-white/15 bg-white py-1.5 pr-1.5 pl-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-950 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>View All Projects</span>
+              <span className="flex size-7 items-center justify-center rounded-md bg-neutral-950 text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                <ArrowRightIcon className="size-3.5 stroke-[2.2]" />
+              </span>
+            </Link>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Full-bleed 3D Perspective Embla Carousel */}
       <div
         ref={emblaRef}
-        className="overflow-hidden w-full py-8 touch-pan-y select-none"
+        className="relative w-full overflow-hidden py-6 touch-pan-y select-none sm:py-10"
       >
         <div className="flex items-center">
           {projects.map((project, index) => {
@@ -94,63 +121,62 @@ export default function ProjectsComponent() {
             return (
               <div
                 key={project.id}
-                className="flex-[0_0_72%] sm:flex-[0_0_52%] md:flex-[0_0_34%] lg:flex-[0_0_27%] xl:flex-[0_0_23%] px-1 md:px-2 perspective-distant"
+                className="flex-[0_0_76%] px-1.5 perspective-distant sm:flex-[0_0_52%] md:flex-[0_0_34%] md:px-2 lg:flex-[0_0_27%] xl:flex-[0_0_24%]"
               >
                 <motion.div
+                  onClick={() => emblaApi?.scrollTo(index)}
                   animate={{
-                    scale: isCenter ? 1 : isSide ? 0.82 : 0.7,
-                    rotateY: isCenter ? 0 : position < 0 ? 28 : -28,
-                    x: isCenter ? 0 : position < 0 ? 18 : -18,
-                    opacity: isCenter ? 1 : isSide ? 0.7 : 0.15,
-                    z: isCenter ? 100 : isSide ? 0 : -100,
+                    scale: isCenter ? 1 : isSide ? 0.84 : 0.72,
+                    rotateY: isCenter ? 0 : position < 0 ? 24 : -24,
+                    x: isCenter ? 0 : position < 0 ? 14 : -14,
+                    opacity: isCenter ? 1 : isSide ? 0.62 : 0.2,
                   }}
                   transition={{
                     type: "spring",
-                    stiffness: 260,
-                    damping: 25,
+                    stiffness: 240,
+                    damping: 26,
                     mass: 0.8,
                   }}
-                  style={{
-                    transformStyle: "preserve-3d",
-                  }}
-                  className="relative mx-auto w-full max-w-70 aspect-3/4 overflow-hidden rounded-4xl md:rounded-3xl bg-white border border-neutral-200 shadow-xl"
+                  style={{ transformStyle: "preserve-3d" }}
+                  className={`group relative mx-auto aspect-[3/4] w-full max-w-[300px] cursor-pointer overflow-hidden rounded-3xl bg-neutral-900 shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-colors duration-300 ${
+                    isCenter
+                      ? "border border-neutral-400/50"
+                      : "border border-white/10"
+                  }`}
                 >
-                  <div className="absolute inset-0">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 640px) 72vw, (max-width: 768px) 52vw, (max-width: 1024px) 34vw, 27vw"
-                      className="object-cover"
-                    />
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 640px) 76vw, (max-width: 768px) 52vw, (max-width: 1024px) 34vw, 27vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
 
-                    <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-black/75" />
+                  {/* Subtle top/bottom vignette for crisp text */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,10,10,0.5)_0%,transparent_28%,rgba(10,10,10,0.18)_55%,rgba(10,10,10,0.92)_100%)]"
+                  />
+
+                  {/* Top Row: Category pill + index */}
+                  <div className="absolute top-3.5 right-3.5 left-3.5 z-10 flex items-center justify-between gap-2">
+                    <span className="rounded-full border border-white/15 bg-neutral-950/60 px-3 py-1 text-[10px] font-medium capitalize tracking-wide text-white/90 backdrop-blur-md">
+                      {project.category.toLowerCase()}
+                    </span>
+                    <span className="rounded-full border border-white/10 bg-neutral-950/50 px-2 py-0.5 text-[10px] font-medium tracking-[0.14em] text-white/65 backdrop-blur-md">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
 
-                  <div className="absolute top-3 left-3 right-3 flex justify-start">
-                    <motion.p
-                      className={`${momo.className} text-white text-shadow-xs text-shadow-black text-[10px] md:text-xs font-semibold bg-neutral-800/90 backdrop-blur-xs rounded-full px-3 py-1 pb-1.5 capitalize`}
-                    >
-                      {project.category}
-                    </motion.p>
-                  </div>
-
-                  <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 text-left bg-linear-to-b from-transparent via-transparent to-black/75">
-                    <motion.h1
-                      className={`${googleSans.className} text-white text-2xl font-bold leading-tight drop-shadow-lg`}
-                    >
+                  {/* Bottom Info: Larger Title (left) & Location (right) */}
+                  <div className="absolute right-0 bottom-0 left-0 z-10 flex items-end justify-between gap-3 p-4 text-left sm:p-5">
+                    <h3 className="text-2xl font-medium leading-[1.05] tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:text-3xl">
                       {project.title}
-                    </motion.h1>
-
-                    <div className="flex flex-wrap gap-1.5">
-
-                      <motion.p
-                        className={`${momo.className} bg-transparent backdrop-blur-xs text-amber-500 px-2 py-1 rounded-full text-[8px] md:text-[10px] flex items-center gap-1`}
-                      >
-                        <TbLocation className="size-3 text-amber-400" />
-                        {project.location}
-                      </motion.p>
-                    </div>
+                    </h3>
+                    <span className="inline-flex shrink-0 items-center gap-1 pb-0.5 text-right text-[11px] font-medium text-amber-300/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+                      <TbLocation className="size-3.5 shrink-0" />
+                      <span>{project.location}</span>
+                    </span>
                   </div>
                 </motion.div>
               </div>
@@ -159,57 +185,60 @@ export default function ProjectsComponent() {
         </div>
       </div>
 
-      <motion.div className="flex items-center md:w-1/4 w-full justify-evenly">
-        <motion.div className="font-bold md:text-2xl text-amber-500">
-          <p>
-            {current}/{projects.length}
-          </p>
-        </motion.div>
+      {/* Carousel Controls Bar */}
+      <motion.div
+        initial={{ y: 24, opacity: 0.85 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: false, amount: "some" }}
+        transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+        className="relative mx-auto mt-2 flex w-full max-w-7xl flex-col items-center gap-3 px-4 sm:px-8 lg:px-10"
+      >
+        <div className="flex w-full max-w-sm items-center justify-between gap-4 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 backdrop-blur-md">
+          {/* Index Readout */}
+          <div className="flex items-baseline gap-1 text-sm font-medium tabular-nums">
+            <span className="text-white">
+              {String(current).padStart(2, "0")}
+            </span>
+            <span className="text-white/35">/</span>
+            <span className="text-white/45">
+              {String(projects.length).padStart(2, "0")}
+            </span>
+          </div>
 
-        <div className="h-1.5 w-25 rounded-full bg-amber-100 overflow-hidden">
-          <motion.div
-            className="h-full bg-amber-400"
-            animate={{
-              width: `${progress}%`,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 80,
-              damping: 20,
-            }}
-          />
+          {/* Progress Bar */}
+          <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              className="h-full rounded-full bg-amber-400"
+              animate={{ width: `${progress}%` }}
+              transition={{ type: "spring", stiffness: 90, damping: 20 }}
+            />
+          </div>
+
+          {/* Prev / Next Buttons */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-label="Previous project"
+              onClick={() => emblaApi?.scrollPrev()}
+              className="flex size-9 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-all duration-200 hover:bg-white hover:text-neutral-950 active:scale-90"
+            >
+              <ArrowLeftIcon className="size-4 stroke-2" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next project"
+              onClick={() => emblaApi?.scrollNext()}
+              className="flex size-9 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-all duration-200 hover:bg-white hover:text-neutral-950 active:scale-90"
+            >
+              <ArrowRightIcon className="size-4 stroke-2" />
+            </button>
+          </div>
         </div>
 
-        <motion.div className="flex gap-3">
-          <motion.button
-            type="button"
-            aria-label="Previous project"
-            onClick={() => emblaApi?.scrollPrev()}
-            whileTap={{ scale: 0.8 }}
-            whileHover={{ scale: 1.1 }}
-          >
-            <ArrowLeftIcon className="md:size-8 size-6 text-amber-500 bg-neutral-50 rounded-full p-0.5 hover:cursor-pointer" />
-          </motion.button>
-
-          <motion.button
-            type="button"
-            aria-label="Next project"
-            onClick={() => emblaApi?.scrollNext()}
-            whileTap={{ scale: 0.8 }}
-            whileHover={{ scale: 1.1 }}
-          >
-            <ArrowRightIcon className="md:size-8 size-6 text-amber-500 bg-neutral-50 rounded-full p-0.5 hover:cursor-pointer" />
-          </motion.button>
-        </motion.div>
+        <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/35 md:hidden">
+          Swipe to explore
+        </p>
       </motion.div>
-
-      <motion.p
-        animate={{ opacity: [0.25, 0.55, 0.25] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className={`${momo.className} text-[10px] md:hidden text-amber-500`}
-      >
-        Swipe to explore
-      </motion.p>
-    </motion.div>
+    </div>
   );
 }

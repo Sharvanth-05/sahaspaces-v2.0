@@ -5,11 +5,20 @@ import ProjectsComponent from "@/components/home/ProjectsComponent";
 import ServicesComponent from "@/components/home/ServicesComponent";
 export default function Home() {
   return (
-    <div className=" min-h-dvh pt-20">
+    <div className="min-h-dvh">
       <LandingComponent />
-      <AboutComponent />
-      <ServicesComponent />
-      <ProjectsComponent />
+      <section id="about">
+        <AboutComponent />
+      </section>
+      <section id="services">
+        <ServicesComponent />
+      </section>
+      <section id="projects">
+        <ProjectsComponent />
+      </section>
+      <section id="categories">
+        <CategoriesComponent />
+      </section>
     </div>
   );
 }
